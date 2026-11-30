@@ -2,547 +2,602 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Lavanya Agrawal - Backend Development Course Repository">
-    <title>Backend Development | Lavanya Agrawal</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Backend Development experiments and projects by Lavanya Agrawal.">
+  <meta name="theme-color" content="#020617">
+  <title>Backend Development | Lavanya Agrawal</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <style>
+    :root {
+      --bg: #020617;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #818cf8;
+      --primary: #6366f1;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-            background: radial-gradient(circle at top left, #1e293b 0, #0f172a 35%, #020617 100%);
-            color: #e2e8f0;
-            min-height: 100vh;
-            line-height: 1.6;
-        }
+    html { scroll-behavior: smooth; }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, #1e293b, transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-        .container {
-            width: min(1100px, 90%);
-            margin: auto;
-        }
+    a { text-decoration: none; color: inherit; }
 
-        /* Navigation */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(14px);
-            background: rgba(2, 6, 23, 0.78);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-        }
+    .container {
+      width: min(1120px, 91%);
+      margin: auto;
+    }
 
-        .nav-content {
-            min-height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(2, 6, 23, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
+    .nav-inner {
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
 
-        .logo span {
-            color: #818cf8;
-        }
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-        }
+    .logo span { color: var(--accent); }
 
-        .nav-links a {
-            color: #cbd5e1;
-            font-size: 0.95rem;
-            transition: 0.25s ease;
-        }
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      color: #cbd5e1;
+      font-size: 0.93rem;
+    }
 
-        .nav-links a:hover {
-            color: #a5b4fc;
-        }
+    .nav-links a:hover { color: white; }
 
-        /* Hero */
-        .hero {
-            min-height: 78vh;
-            display: flex;
-            align-items: center;
-            padding: 90px 0;
-        }
+    .hero {
+      min-height: 450px;
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+    }
 
-        .hero-content {
-            max-width: 800px;
-        }
+    .hero-content { max-width: 780px; }
 
-        .tag {
-            display: inline-block;
-            padding: 7px 14px;
-            margin-bottom: 22px;
-            border: 1px solid rgba(129, 140, 248, 0.35);
-            border-radius: 999px;
-            background: rgba(99, 102, 241, 0.1);
-            color: #a5b4fc;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      border-radius: 30px;
+      background: rgba(99, 102, 241, 0.12);
+      color: #c7d2fe;
+      font-size: 0.84rem;
+      margin-bottom: 22px;
+    }
 
-        h1 {
-            font-size: clamp(2.8rem, 7vw, 5.5rem);
-            line-height: 1.05;
-            letter-spacing: -3px;
-            margin-bottom: 24px;
-        }
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.3rem);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
 
-        h1 span {
-            color: #818cf8;
-        }
+    h1 span { color: var(--accent); }
 
-        .hero-description {
-            max-width: 700px;
-            color: #94a3b8;
-            font-size: 1.1rem;
-            margin-bottom: 32px;
-        }
+    .hero p {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+    }
 
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 15px;
+      border-radius: 9px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      transition: 0.2s;
+      border: 1px solid transparent;
+    }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 22px;
-            border-radius: 10px;
-            font-weight: 600;
-            transition: transform 0.25s ease, background 0.25s ease;
-        }
+    .btn:hover { transform: translateY(-2px); }
 
-        .btn:hover {
-            transform: translateY(-2px);
-        }
+    .primary {
+      background: var(--primary);
+      color: white;
+    }
 
-        .btn-primary {
-            background: #6366f1;
-            color: white;
-        }
+    .primary:hover { background: #4f46e5; }
 
-        .btn-primary:hover {
-            background: #4f46e5;
-        }
+    .secondary {
+      background: #111827;
+      border-color: #475569;
+      color: #dbeafe;
+    }
 
-        .btn-secondary {
-            border: 1px solid #334155;
-            color: #cbd5e1;
-            background: rgba(15, 23, 42, 0.5);
-        }
+    .secondary:hover { background: #1e293b; }
 
-        .btn-secondary:hover {
-            background: #1e293b;
-        }
+    .disabled {
+      background: #111827;
+      border-color: #293548;
+      color: #64748b;
+      cursor: not-allowed;
+    }
 
-        /* Sections */
-        section {
-            padding: 80px 0;
-        }
+    .hero-actions,
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
-        .section-title {
-            margin-bottom: 42px;
-        }
+    section { padding: 65px 0; }
 
-        .section-title h2 {
-            font-size: 2rem;
-            margin-bottom: 8px;
-        }
+    .section-head { margin-bottom: 30px; }
 
-        .section-title p {
-            color: #64748b;
-        }
+    .section-head h2 {
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
 
-        /* Cards */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
+    .section-head p { color: var(--muted); }
 
-        .card {
-            padding: 26px;
-            border: 1px solid rgba(148, 163, 184, 0.12);
-            border-radius: 16px;
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(10px);
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(129, 140, 248, 0.45);
-        }
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--panel);
+      min-height: 245px;
+      transition: 0.22s;
+    }
 
-        .card-icon {
-            width: 45px;
-            height: 45px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 18px;
-            border-radius: 12px;
-            background: rgba(99, 102, 241, 0.12);
-            font-size: 1.3rem;
-        }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(129, 140, 248, 0.5);
+    }
 
-        .card h3 {
-            margin-bottom: 9px;
-            font-size: 1.15rem;
-        }
+    .icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #c7d2fe;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
 
-        .card p {
-            color: #94a3b8;
-            font-size: 0.93rem;
-        }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
 
-        .card-link {
-            display: inline-block;
-            margin-top: 18px;
-            color: #a5b4fc;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
+    .card p {
+      color: var(--muted);
+      font-size: 0.91rem;
+      margin-bottom: 17px;
+      flex: 1;
+    }
 
-        .card-link:hover {
-            color: white;
-        }
+    .status {
+      color: #a5b4fc;
+      font-size: 0.76rem;
+      margin-bottom: 12px;
+    }
 
-        /* Technologies */
-        .tech-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+    .card-actions .btn {
+      flex: 1;
+      min-width: 110px;
+      font-size: 0.82rem;
+      padding: 9px 10px;
+    }
 
-        .tech {
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: #111827;
-            border: 1px solid #1e293b;
-            color: #cbd5e1;
-            font-size: 0.9rem;
-        }
+    .notice {
+      margin-top: 25px;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.5);
+      font-size: 0.9rem;
+    }
 
-        /* Footer */
-        footer {
-            padding: 35px 0;
-            border-top: 1px solid rgba(148, 163, 184, 0.12);
-            text-align: center;
-            color: #64748b;
-            font-size: 0.9rem;
-        }
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
-        /* Responsive */
-        @media (max-width: 700px) {
-            .nav-content {
-                justify-content: center;
-            }
+    .tech {
+      padding: 7px 13px;
+      border: 1px solid #263449;
+      border-radius: 25px;
+      background: #111827;
+      color: #cbd5e1;
+      font-size: 0.87rem;
+    }
 
-            .logo {
-                display: none;
-            }
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: #64748b;
+      font-size: 0.88rem;
+    }
 
-            .nav-links {
-                gap: 18px;
-            }
-
-            .hero {
-                min-height: auto;
-                padding: 75px 0;
-            }
-
-            h1 {
-                letter-spacing: -1.5px;
-            }
-
-            section {
-                padding: 60px 0;
-            }
-        }
-    </style>
+    @media (max-width: 650px) {
+      .nav-inner { justify-content: center; }
+      .logo { display: none; }
+      .nav-links { gap: 14px; font-size: 0.82rem; }
+      .hero { padding: 70px 0; }
+      section { padding: 50px 0; }
+      .card { min-height: 0; }
+    }
+  </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="container nav-content">
-            <a href="#" class="logo">
-                <span>Backend</span> Development
-            </a>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span>Backend</span> Development</a>
 
-            <ul class="nav-links">
-                <li><a href="#theory">Theory</a></li>
-                <li><a href="#lab">Lab</a></li>
-                <li><a href="#technologies">Technologies</a></li>
-                <li>
-                    <a href="https://github.com/lavanyaag23/Backend-Development"
-                       target="_blank">
-                        GitHub
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </nav>
+      <ul class="nav-links">
+        <li><a href="#theory">Theory</a></li>
+        <li><a href="#lab">Practical Work</a></li>
+        <li><a href="#technologies">Technologies</a></li>
+        <li>
+          <a href="https://github.com/lavanyaag23/Backend-Development"
+             target="_blank" rel="noopener">GitHub</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
 
-    <!-- Hero -->
-    <header class="hero">
-        <div class="container">
-            <div class="hero-content">
+  <header class="hero">
+    <div class="container hero-content">
+      <span class="eyebrow">B.Tech Computer Science Engineering</span>
 
-                <span class="tag">
-                    B.Tech Computer Science Engineering
-                </span>
+      <h1>Backend<br><span>Development.</span></h1>
 
-                <h1>
-                    Backend<br>
-                    <span>Development.</span>
-                </h1>
+      <p>
+        A collection of theory tasks, practical experiments, database
+        assignments and backend applications developed using JavaScript,
+        Node.js, Python, Django, Flask, FastAPI and databases.
+      </p>
 
-                <p class="hero-description">
-                    A collection of theory tasks, backend experiments,
-                    database assignments and practical applications built
-                    using Node.js, Express.js, Python, Django, Flask,
-                    FastAPI, MongoDB, PostgreSQL and SQLite.
-                </p>
+      <div class="hero-actions">
+        <a class="btn primary"
+           href="https://github.com/lavanyaag23/Backend-Development"
+           target="_blank" rel="noopener">
+          Explore Repository ↗
+        </a>
 
-                <div class="buttons">
-                    <a href="https://github.com/lavanyaag23/Backend-Development"
-                       target="_blank" class="btn btn-primary">
-                        View GitHub
-                    </a>
+        <a class="btn secondary"
+           href="https://github.com/lavanyaag23/Backend-Development/blob/main/README.md"
+           target="_blank" rel="noopener">
+          Documentation
+        </a>
+      </div>
+    </div>
+  </header>
 
-                    <a href="README.md" class="btn btn-secondary">
-                        Repository README
-                    </a>
-                </div>
+  <main>
 
-            </div>
-        </div>
-    </header>
-
-    <!-- Theory -->
+    <!-- THEORY SECTION -->
     <section id="theory">
-        <div class="container">
-
-            <div class="section-title">
-                <h2>Theory</h2>
-                <p>Backend development concepts and programming tasks.</p>
-            </div>
-
-            <div class="grid">
-
-                <article class="card">
-                    <div class="card-icon">JS</div>
-                    <h3>Node.js & EJS</h3>
-                    <p>Server-side JavaScript, Express.js and EJS templating.</p>
-                    <a href="./Theory/Task1/" class="card-link">View Task →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">PY</div>
-                    <h3>Flask</h3>
-                    <p>Python-based backend development and Flask server implementation.</p>
-                    <a href="./Theory/Task2/" class="card-link">View Task →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">API</div>
-                    <h3>FastAPI</h3>
-                    <p>Python API development using FastAPI and Uvicorn.</p>
-                    <a href="./Theory/Task4/" class="card-link">View Task →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">DB</div>
-                    <h3>PostgreSQL & MongoDB</h3>
-                    <p>SQL, NoSQL, JSONB, MongoDB documents, queries and indexing.</p>
-                    <a href="./Theory/Assignment2/" class="card-link">View Assignment →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">HTML</div>
-                    <h3>HTML & Web Fundamentals</h3>
-                    <p>HTML structure and basic frontend implementation.</p>
-                    <a href="./Theory/Task3/" class="card-link">View Task →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">JS</div>
-                    <h3>JavaScript</h3>
-                    <p>Client-side scripting and DOM-based interaction.</p>
-                    <a href="./Theory/Task7/" class="card-link">View Task →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">SSR</div>
-                    <h3>Server-Side Rendering</h3>
-                    <p>Python, Flask, templates and dynamic HTML rendering.</p>
-                    <a href="./Theory/Task8/" class="card-link">View Task →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">APP</div>
-                    <h3>Student Management System</h3>
-                    <p>Node.js and npm-based backend application.</p>
-                    <a href="./Theory/Task9/" class="card-link">View Task →</a>
-                </article>
-
-            </div>
+      <div class="container">
+        <div class="section-head">
+          <h2>Theory</h2>
+          <p>Concepts, programming tasks and database assignments.</p>
         </div>
+
+        <div class="grid">
+
+          <article class="card">
+            <div class="icon">JS</div>
+            <h3>Task 1 — Node.js & EJS</h3>
+            <p>Server-side JavaScript, Express.js and EJS templating.</p>
+            <div class="status">Backend project · Not deployed</div>
+            <div class="card-actions">
+              <span class="btn disabled">Demo unavailable</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/Theory/Task1" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">PY</div>
+            <h3>Task 2 — Flask</h3>
+            <p>Python backend development and Flask routes.</p>
+            <div class="status">Backend project · Not deployed</div>
+            <div class="card-actions">
+              <span class="btn disabled">Demo unavailable</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/Theory/Task2" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">HTML</div>
+            <h3>Task 3 — HTML Fundamentals</h3>
+            <p>HTML page structure and frontend implementation.</p>
+            <div class="status">Demo not verified</div>
+            <div class="card-actions">
+              <span class="btn disabled">Demo not verified</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/Theory/Task3" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">API</div>
+            <h3>Task 4 — FastAPI</h3>
+            <p>Python API development and backend server execution.</p>
+            <div class="status">Backend project · Not deployed</div>
+            <div class="card-actions">
+              <span class="btn disabled">Demo unavailable</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/Theory/Task4" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">DEV</div>
+            <h3>Task 5</h3>
+            <p>Backend development concepts and practical work.</p>
+            <div class="status">Demo not verified</div>
+            <div class="card-actions">
+              <span class="btn disabled">Demo not verified</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/Theory/Task5" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">WEB</div>
+            <h3>Task 6 — Storage & To-Do App</h3>
+            <p>LocalStorage, SessionStorage and task management.</p>
+            <div class="status">Demo not verified</div>
+            <div class="card-actions">
+              <span class="btn disabled">Demo not verified</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/Theory/Task6" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">JS</div>
+            <h3>Task 7 — JavaScript</h3>
+            <p>Client-side scripting and DOM interactions.</p>
+            <div class="status">Demo not verified</div>
+            <div class="card-actions">
+              <span class="btn disabled">Demo not verified</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/Theory/Task7" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">SSR</div>
+            <h3>Task 8 — Server-Side Rendering</h3>
+            <p>Python templates and dynamic HTML rendering.</p>
+            <div class="status">Backend project · Not deployed</div>
+            <div class="card-actions">
+              <span class="btn disabled">Demo unavailable</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/Theory/Task8" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">APP</div>
+            <h3>Task 9 — Student Management</h3>
+            <p>Node.js and npm-based backend application.</p>
+            <div class="status">Backend project · Not deployed</div>
+            <div class="card-actions">
+              <span class="btn disabled">Demo unavailable</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/Theory/Task9" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">DB</div>
+            <h3>Assignment 2 — PostgreSQL & MongoDB</h3>
+            <p>JSONB, database queries and SQL vs NoSQL concepts.</p>
+            <div class="status">Documentation and source</div>
+            <div class="card-actions">
+              <span class="btn disabled">No live demo</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/Theory/Assignment2" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
     </section>
 
-    <!-- Lab -->
+    <!-- LAB SECTION -->
     <section id="lab">
-        <div class="container">
-
-            <div class="section-title">
-                <h2>Practical Work</h2>
-                <p>Backend applications and laboratory experiments.</p>
-            </div>
-
-            <div class="grid">
-
-                <article class="card">
-                    <div class="card-icon">📝</div>
-                    <h3>HTML5 — Experiment 1</h3>
-                    <p>HTML5 elements, page structure, CSS and JavaScript.</p>
-                    <a href="./LAB/Experiment-1/Report.md" class="card-link">View Experiment →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">JS</div>
-                    <h3>Experiment 07 & 08</h3>
-                    <p>Practical web development work using HTML and JavaScript.</p>
-                    <a href="./LAB/Experiment-07%2608/" class="card-link">View Experiments →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">🍪</div>
-                    <h3>Experiment 12A — Cookies & Sessions</h3>
-                    <p>Express.js session management, cookies and EJS-based server-side pages.</p>
-                    <a href="./LAB/Experiment-12A/" class="card-link">View Experiment →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">✓</div>
-                    <h3>Experiment 12B — Session To-Do</h3>
-                    <p>Session-based To-Do application with theme cookies and EJS templates.</p>
-                    <a href="./LAB/Experiment-12B/" class="card-link">View Experiment →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">DB</div>
-                    <h3>Experiment 13A — Mongoose & MongoDB</h3>
-                    <p>MongoDB Atlas, Mongoose schemas, models and CRUD operations.</p>
-                    <a href="./LAB/Experiment-13A/mongoose-demo/" class="card-link">View Experiment →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">PY</div>
-                    <h3>Experiment 15B — Django To-Do</h3>
-                    <p>Django task manager with SQLite, models, views, templates and task operations.</p>
-                    <a href="./LAB/Experiment-15B/django_todo_app/" class="card-link">View Project →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">✓</div>
-                    <h3>Assignment 1 — To-Do API</h3>
-                    <p>REST API with user authentication, JWT and MongoDB CRUD operations.</p>
-                    <a href="./LAB/Assignment1/todo-app/" class="card-link">View Project →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">📝</div>
-                    <h3>Exam 01-A — Notes Application</h3>
-                    <p>Server-side Notes application using Node.js, Express, EJS and MongoDB.</p>
-                    <a href="./LAB/Exam-01-A/NotesApp/" class="card-link">View Project →</a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">CMS</div>
-                    <h3>Exam 01-C — Simple CMS</h3>
-                    <p>Content Management System with posts, forms and MongoDB integration.</p>
-                    <a href="./LAB/Exam-01-C/SimpleCMS/" class="card-link">View Project →</a>
-                </article>
-
-            </div>
+      <div class="container">
+        <div class="section-head">
+          <h2>Practical Work</h2>
+          <p>Laboratory experiments, applications and examination projects.</p>
         </div>
+
+        <div class="grid">
+
+          <article class="card">
+            <div class="icon">HTML</div>
+            <h3>Experiment 1 — HTML5</h3>
+            <p>HTML5 elements and webpage structure.</p>
+            <div class="status">Report available · No verified live webpage</div>
+            <div class="card-actions">
+              <span class="btn disabled">No live demo</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/LAB/Experiment-1" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">JS</div>
+            <h3>Experiment 07 & 08 — JavaScript</h3>
+            <p>Interactive To-Do application built with HTML and JavaScript.</p>
+            <div class="status">GitHub Pages demo verified</div>
+            <div class="card-actions">
+              <a class="btn primary" href="https://lavanyaag23.github.io/Backend-Development/LAB/Experiment-07%2608/" target="_blank" rel="noopener">Live Demo ↗</a>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/LAB/Experiment-07%2608" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">🍪</div>
+            <h3>Experiment 12A — Cookies & Sessions</h3>
+            <p>Express.js, cookies, sessions and EJS pages.</p>
+            <div class="status">Backend app · Hosting required</div>
+            <div class="card-actions">
+              <span class="btn disabled">Not deployed</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/LAB/Experiment-12A" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">TODO</div>
+            <h3>Experiment 12B — Session To-Do</h3>
+            <p>Session-based To-Do application with cookies and EJS.</p>
+            <div class="status">Backend app · Hosting required</div>
+            <div class="card-actions">
+              <span class="btn disabled">Not deployed</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/LAB/Experiment-12B" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">DB</div>
+            <h3>Experiment 13A — Mongoose & MongoDB</h3>
+            <p>MongoDB, Mongoose models and CRUD operations.</p>
+            <div class="status">Backend app · Database and hosting required</div>
+            <div class="card-actions">
+              <span class="btn disabled">Not deployed</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/LAB/Experiment-13A/mongoose-demo" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">PY</div>
+            <h3>Experiment 15B — Django To-Do</h3>
+            <p>Django task manager with templates and CRUD operations.</p>
+            <div class="status">Django app · Hosting required</div>
+            <div class="card-actions">
+              <span class="btn disabled">Not deployed</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/LAB/Experiment-15B/django_todo_app" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">API</div>
+            <h3>Assignment 1 — To-Do API</h3>
+            <p>REST API with authentication and MongoDB CRUD operations.</p>
+            <div class="status">Backend app · Hosting and database required</div>
+            <div class="card-actions">
+              <span class="btn disabled">Not deployed</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/Assignment1/todo-app" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">NOTE</div>
+            <h3>Exam 01-A — Notes Application</h3>
+            <p>Notes application using Node.js, Express, EJS and MongoDB.</p>
+            <div class="status">Backend app · Hosting and database required</div>
+            <div class="card-actions">
+              <span class="btn disabled">Not deployed</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/LAB/Exam-01-A/NotesApp" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="icon">CMS</div>
+            <h3>Exam 01-C — Simple CMS</h3>
+            <p>Content Management System with posts and MongoDB.</p>
+            <div class="status">Backend app · Hosting and database required</div>
+            <div class="card-actions">
+              <span class="btn disabled">Not deployed</span>
+              <a class="btn secondary" href="https://github.com/lavanyaag23/Backend-Development/tree/main/LAB/Exam-01-C/SimpleCMS" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="notice">
+          <strong>Deployment note:</strong>
+          GitHub Pages hosts static HTML, CSS and JavaScript.
+          Node.js, Django, Flask, FastAPI and database-backed applications
+          need a separate backend host and database configuration.
+          Live demo links will be enabled after deployment and testing.
+        </div>
+      </div>
     </section>
 
-    <!-- Technologies -->
+    <!-- TECHNOLOGIES -->
     <section id="technologies">
-        <div class="container">
-
-            <div class="section-title">
-                <h2>Technologies</h2>
-                <p>Tools and technologies used throughout the repository.</p>
-            </div>
-
-            <div class="tech-list">
-                <span class="tech">HTML5</span>
-                <span class="tech">CSS3</span>
-                <span class="tech">JavaScript</span>
-                <span class="tech">EJS</span>
-                <span class="tech">Node.js</span>
-                <span class="tech">Express.js</span>
-                <span class="tech">Python</span>
-                <span class="tech">Django</span>
-                <span class="tech">Flask</span>
-                <span class="tech">FastAPI</span>
-                <span class="tech">Uvicorn</span>
-                <span class="tech">MongoDB</span>
-                <span class="tech">MongoDB Atlas</span>
-                <span class="tech">Mongoose</span>
-                <span class="tech">PostgreSQL</span>
-                <span class="tech">JSONB</span>
-                <span class="tech">SQLite</span>
-                <span class="tech">REST APIs</span>
-                <span class="tech">JWT</span>
-                <span class="tech">bcryptjs</span>
-                <span class="tech">Git</span>
-                <span class="tech">GitHub</span>
-                <span class="tech">VS Code</span>
-                <span class="tech">npm</span>
-                <span class="tech">PowerShell</span>
-            </div>
-
+      <div class="container">
+        <div class="section-head">
+          <h2>Technologies</h2>
+          <p>Tools and technologies used across the repository.</p>
         </div>
+
+        <div class="tech-list">
+          <span class="tech">HTML5</span>
+          <span class="tech">CSS3</span>
+          <span class="tech">JavaScript</span>
+          <span class="tech">EJS</span>
+          <span class="tech">Node.js</span>
+          <span class="tech">Express.js</span>
+          <span class="tech">Python</span>
+          <span class="tech">Django</span>
+          <span class="tech">Flask</span>
+          <span class="tech">FastAPI</span>
+          <span class="tech">MongoDB</span>
+          <span class="tech">Mongoose</span>
+          <span class="tech">PostgreSQL</span>
+          <span class="tech">SQLite</span>
+          <span class="tech">JWT</span>
+          <span class="tech">Git</span>
+          <span class="tech">GitHub</span>
+          <span class="tech">VS Code</span>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>© 2026 Lavanya Agrawal · Backend Development</p>
-        </div>
-    </footer>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Lavanya Agrawal · Backend Development
+    </div>
+  </footer>
 
 </body>
 </html>

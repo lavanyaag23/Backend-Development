@@ -599,5 +599,19 @@
     </div>
   </footer>
 
+<script>
+  // Remove unavailable demo buttons
+  document.querySelectorAll(".card-actions .disabled").forEach(button => {
+    button.remove();
+  });
+
+  // Remove statuses that only say a demo is unverified
+  document.querySelectorAll(".card .status").forEach(status => {
+    if (status.textContent.toLowerCase().includes("demo not verified")) {
+      status.remove();
+    }
+  });
+</script>
+
 </body>
 </html>

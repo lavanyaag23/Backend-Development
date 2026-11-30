@@ -7,10 +7,10 @@
 
 ## 📚 Theory
 
-This section contains theory tasks, backend programming exercises, database work, and related assignments completed as part of the Backend Development course.
+This section contains theory assignments, backend programming exercises, database practicals, and related tasks completed as part of the Backend Development course.
 
 ### Task 1 — Node.js & EJS
-- [Task 1](./Theory/Task1)
+- [Task 1](./Theory/Task1/)
 
 Covers:
 - Node.js fundamentals
@@ -22,7 +22,7 @@ Covers:
 ---
 
 ### Task 2 — Flask
-- [Task 2](./Theory/Task2)
+- [Task 2](./Theory/Task2/)
 
 Covers:
 - Python Flask
@@ -33,7 +33,7 @@ Covers:
 ---
 
 ### Task 3 — HTML & Web Fundamentals
-- [Task 3](./Theory/Task3)
+- [Task 3](./Theory/Task3/)
 
 Covers:
 - HTML
@@ -43,7 +43,7 @@ Covers:
 ---
 
 ### Task 4 — FastAPI
-- [Task 4](./Theory/Task4)
+- [Task 4](./Theory/Task4/)
 
 Covers:
 - FastAPI
@@ -53,15 +53,15 @@ Covers:
 
 ---
 
-### Task 5
-- [Task 5](./Theory/Task5)
+### Task 5 — Session Management
+- [Task 5](./Theory/Task5/)
 
-Backend development concepts and practical work.
+Covers backend session management and related practical concepts.
 
 ---
 
-### Task 6 — Storage & To-Do Application
-- [Task 6](./Theory/Task6)
+### Task 6 — To-Do Application
+- [Task 6](./Theory/Task6/TO-DO-App/)
 
 Covers:
 - LocalStorage
@@ -71,44 +71,63 @@ Covers:
 
 ---
 
-### Task 7 — JavaScript
-- [Task 7](./Theory/Task7)
+### Task 7 — LocalStorage
+- [Task 7](./Theory/Task7/)
 
 Covers:
-- HTML
 - JavaScript
-- Client-side scripting
-- DOM-based interaction
+- LocalStorage
+- Client-side data persistence
 
 ---
 
 ### Task 8 — Server-Side Rendering with Python
-- [Task 8](./Theory/Task8)
+- [Task 8](./Theory/Task8/ssr-python/)
 
 Covers:
 - Server-Side Rendering
-- Python backend
-- Templates
-- Flask
+- Python
+- Jinja2 templates
 - Dynamic HTML rendering
 
 ---
 
-### Task 9 — Student Management System
-- [Task 9](./Theory/Task9)
+### Task 9 — PostgreSQL Student Management
+- [Task 9](./Theory/Task9/)
+
+Covers PostgreSQL and student management practical work.
+
+---
+
+### Task 10
+- [Task 10](./Theory/Task10/)
+
+Backend development practical work.
+
+---
+
+### Task 11
+- [Task 11](./Theory/Task11/)
+
+Backend development practical work.
+
+---
+
+### Task 12 — Docker Student API
+- [Task 12](./Theory/Task12/docker-student-api/fastapi-app/)
 
 Covers:
-- Node.js
-- npm
-- Backend development
-- Student management functionality
+- Docker
+- FastAPI
+- Student API
+- Backend application setup
 
 ---
 
 ### Assignment 2 — PostgreSQL JSONB & MongoDB
-- [Assignment 2](./Theory/Assignment2)
+- [Assignment 2](./Theory/Assignment2/)
 
-Explores PostgreSQL's JSONB functionality and compares it with MongoDB.
+Explores PostgreSQL JSONB functionality and compares it with MongoDB.
 
 Topics covered:
 - PostgreSQL JSONB
@@ -123,8 +142,10 @@ Topics covered:
 
 ## 🧪 Lab
 
+This section contains practical experiments, application development, database implementation, and examination projects.
+
 ### Experiment 1 — HTML5
-- [Experiment 1](./LAB/Experiment-1/Report.md)
+- [Experiment 1](./LAB/Experiment-1/)
 
 Covers:
 - HTML5 elements
@@ -135,7 +156,7 @@ Covers:
 ---
 
 ### Experiment 07 & 08 — JavaScript and Web Development
-- [Experiment 07 & 08](./LAB/Experiment-07%2608)
+- [Experiment 07 & 08](./LAB/Experiment-07%2608/)
 
 Contains practical work using:
 - HTML
@@ -144,20 +165,15 @@ Contains practical work using:
 
 ---
 
-### Experiment 12A — Cookies and Sessions
-- [Experiment 12A](./LAB/Experiment-12A)
+### Experiment 12A
+- [Experiment 12A](./LAB/Experiment-12A/)
 
-Covers:
-- Cookies
-- Sessions
-- Express.js
-- Server-side session management
-- EJS templates
+Backend development practical work.
 
 ---
 
 ### Experiment 12B — Session-Based To-Do List
-- [Experiment 12B](./LAB/Experiment-12B)
+- [Experiment 12B](./LAB/Experiment-12B/)
 
 Features:
 - Session-based To-Do List
@@ -168,41 +184,19 @@ Features:
 ---
 
 ### Experiment 13A — Mongoose & MongoDB
-- [Experiment 13A](./LAB/Experiment-13A/mongoose-demo)
+- [Experiment 13A](./LAB/Experiment-13A/mongoose-demo/)
 
 Demonstrates:
-- MongoDB Atlas
+- MongoDB
 - Mongoose
 - MongoDB schemas
 - Mongoose models
-- Express.js
-- CRUD operations
-- User management
-- Password hashing
-
----
-
-### Assignment 1 — To-Do Application
-- [Assignment 1](./LAB/Assignment1/todo-app)
-
-A backend REST API built using:
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
-- JWT Authentication
-- bcryptjs
-
-Features:
-- User registration
-- User login
-- JWT-based authentication
-- Create, Read, Update and Delete Todos
+- Database operations
 
 ---
 
 ### Experiment 15B — Django To-Do Application
-- [Experiment 15B](./LAB/Experiment-15B/django_todo_app)
+- [Experiment 15B](./LAB/Experiment-15B/django_todo_app/)
 
 A task management application developed using Python and Django.
 
@@ -220,7 +214,7 @@ Covers:
 ---
 
 ### Exam 01-A — Notes Application
-- [Notes Application](./LAB/Exam-01-A/NotesApp)
+- [Notes Application](./LAB/Exam-01-A/NotesApp/)
 
 A server-side Notes Application developed using:
 - Node.js
@@ -240,7 +234,7 @@ Features:
 ---
 
 ### Exam 01-C — Simple CMS
-- [Simple CMS](./LAB/Exam-01-C/SimpleCMS)
+- [Simple CMS](./LAB/Exam-01-C/SimpleCMS/)
 
 A basic Content Management System developed using:
 - Node.js
@@ -299,6 +293,7 @@ Features:
 - npm
 - PowerShell
 - Python Virtual Environment
+- Docker
 
 ---
 
@@ -306,6 +301,10 @@ Features:
 
 ```text
 Backend-Development/
+│
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml
 │
 ├── LAB/
 │   ├── Experiment-1/
@@ -316,45 +315,49 @@ Backend-Development/
 │   │   └── mongoose-demo/
 │   ├── Experiment-15B/
 │   │   └── django_todo_app/
-│   │       ├── todo/
-│   │       │   ├── migrations/
-│   │       │   ├── templates/
-│   │       │   ├── static/
-│   │       │   ├── models.py
-│   │       │   ├── views.py
-│   │       │   └── admin.py
-│   │       ├── todo_project/
-│   │       │   ├── settings.py
-│   │       │   ├── urls.py
-│   │       │   └── wsgi.py
-│   │       ├── manage.py
-│   │       └── db.sqlite3
-│   ├── Assignment1/
-│   │   └── todo-app/
 │   ├── Exam-01-A/
 │   │   └── NotesApp/
 │   └── Exam-01-C/
 │       └── SimpleCMS/
 │
 ├── Theory/
+│   ├── Assignment2/
+│   │   ├── mongodb/
+│   │   └── postgresql/
 │   ├── Task1/
 │   ├── Task2/
 │   ├── Task3/
 │   ├── Task4/
 │   ├── Task5/
 │   ├── Task6/
+│   │   └── TO-DO-App/
 │   ├── Task7/
 │   ├── Task8/
+│   │   └── ssr-python/
 │   ├── Task9/
-│   └── Assignment2/
-│       ├── README.md
-│       ├── mongodb/
-│       └── postgresql/
+│   ├── Task10/
+│   ├── Task11/
+│   ├── Task12/
+│   │   └── docker-student-api/
+│   │       └── fastapi-app/
+│   ├── package.json
+│   ├── package-lock.json
+│   └── README.md
 │
 ├── .gitignore
+├── index.html
 └── README.md
 ```
 
 ---
 
-This repository contains my theory assignments, practical lab experiments, projects, and examination work completed during the Backend Development course at UPES.
+## 🎯 Course Overview
+
+This repository documents my learning and practical implementation of backend development concepts, including server-side programming, API development, database management, authentication, session handling, and web application development.
+
+It contains theory assignments, laboratory experiments, projects, and examination work completed as part of the Backend Development course at UPES.
+
+---
+
+**Lavanya Agrawal**  
+B.Tech Computer Science Engineering | UPES
